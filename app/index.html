@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To-do</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>To-do</h1>
+        <p class="lede">A short list of what still needs doing.</p>
+      </header>
+
+      <form id="new-todo">
+        <label for="task">New task</label>
+        <div class="row">
+          <input
+            id="task"
+            name="task"
+            type="text"
+            autocomplete="off"
+            maxlength="200"
+            placeholder="Add a task"
+            required
+          />
+          <button type="submit">Add</button>
+        </div>
+      </form>
+
+      <p id="count" aria-live="polite">0 tasks left</p>
+      <ul id="todos"></ul>
+      <p id="empty">No tasks yet. Add one above.</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
