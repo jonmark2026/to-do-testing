@@ -2,6 +2,7 @@ const STORAGE_KEY = "todos";
 
 const form = document.querySelector("#new-todo");
 const input = document.querySelector("#task");
+const dueInput = document.querySelector("#due");
 const list = document.querySelector("#todos");
 const empty = document.querySelector("#empty");
 const count = document.querySelector("#count");
@@ -22,6 +23,26 @@ function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
 }
 
+function todayISO() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function formatDue(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function isOverdue(todo) {
+  return Boolean(todo.due) && !todo.done && todo.due < todayISO();
+}
+
 function render() {
   list.replaceChildren();
 
@@ -37,6 +58,21 @@ function render() {
     const label = document.createElement("span");
     label.className = "text";
     label.textContent = todo.text;
+
+    const body = document.createElement("div");
+    body.className = "body";
+    body.append(label);
+
+    if (todo.due) {
+      const due = document.createElement("time");
+      due.dateTime = todo.due;
+      due.className = "due";
+      due.textContent = isOverdue(todo)
+        ? `${formatDue(todo.due)}, overdue`
+        : formatDue(todo.due);
+      body.append(due);
+      if (isOverdue(todo)) item.classList.add("overdue");
+    }
 
     const remove = document.createElement("button");
     remove.type = "button";
@@ -56,7 +92,7 @@ function render() {
       render();
     });
 
-    item.append(checkbox, label, remove);
+    item.append(checkbox, body, remove);
     list.append(item);
   }
 
@@ -70,12 +106,15 @@ form.addEventListener("submit", (event) => {
   const text = input.value.trim();
   if (!text) return;
 
+  const due = /^\d{4}-\d{2}-\d{2}$/.test(dueInput.value) ? dueInput.value : null;
   todos.push({
     id: crypto.randomUUID(),
     text,
+    due,
     done: false,
   });
   input.value = "";
+  dueInput.value = "";
   save();
   render();
   input.focus();
