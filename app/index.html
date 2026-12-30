@@ -14,17 +14,23 @@
       </header>
 
       <form id="new-todo">
-        <label for="task">New task</label>
-        <div class="row">
-          <input
-            id="task"
-            name="task"
-            type="text"
-            autocomplete="off"
-            maxlength="200"
-            placeholder="Add a task"
-            required
-          />
+        <div class="fields">
+          <div class="field field-task">
+            <label for="task">New task</label>
+            <input
+              id="task"
+              name="task"
+              type="text"
+              autocomplete="off"
+              maxlength="200"
+              placeholder="Add a task"
+              required
+            />
+          </div>
+          <div class="field field-due">
+            <label for="due">Due date</label>
+            <input id="due" name="due" type="date" />
+          </div>
           <button type="submit">Add</button>
         </div>
       </form>
